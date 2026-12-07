@@ -140,5 +140,8 @@ async function boot(): Promise<void> {
   } else if (selftest === "assist") {
     const { runAssistSelfTest } = await import("./assist-selftest.js");
     await runAssistSelfTest({ store, wm, sessions, chat });
+  } else if (selftest === "shots") {
+    const { runDemoShots } = await import("./demo-shots.js");
+    await runDemoShots({ store, wm, sessions, chat });
   }
 }

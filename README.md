@@ -14,6 +14,12 @@ Use **any AI**: Claude, OpenAI, Groq, NanoGPT, or free local models with Ollama 
 ![macOS · Windows · Linux](https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-desktop-555)
 ![Node 22.12+](https://img.shields.io/badge/node-22.12%2B-339933?logo=node.js&logoColor=white)
 
+<br><br>
+
+<img src="docs/images/demo.gif" alt="Fluely on a video call: the other person asks about pricing and a suggested answer streams in" width="860">
+
+<sub>The other person asks a question, and a suggested answer appears before you've said a word. (Demo with made-up data.)</sub>
+
 </div>
 
 > **🤖 The quickest way to set up:** open **[SETUP_WITH_AI.md](SETUP_WITH_AI.md)** and copy the prompt into any AI assistant (Claude, ChatGPT, Cursor, Claude Code…). It takes you through setup one step at a time. If the assistant can run commands, it does the setup for you.
@@ -35,6 +41,21 @@ No account, no subscription, no server of ours. With local models and the includ
 - **Hidden from screen sharing.** Turn it on and the pill and chat don't show up when you share or record your screen. [What it does and doesn't hide](docs/HOW_IT_WORKS.md#hide-from-screen-sharing)
 - **Bring your own AI.** Claude, OpenAI, Groq, NanoGPT, Ollama, LM Studio, or anything else with an OpenAI-compatible API. Transcription: free local Whisper, Groq or OpenAI.
 - **Private by design.** No telemetry. API keys are encrypted with your OS keychain. Transcripts and notes stay on your computer.
+
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/images/chat-ask.png" alt="Asking Fluely about the call during a live session"><br><b>Ask about the call.</b> The live transcript of both sides, with answers you can copy or type straight into another app.</td>
+    <td width="50%" valign="top"><img src="docs/images/notes.png" alt="Notes generated after a call: summary, action items and a follow-up email"><br><b>Notes when it ends.</b> Summary, action items and a ready-to-send follow-up email.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/images/setup.png" alt="The Get set up checklist in Fluely's dashboard"><br><b>Set up in minutes.</b> A checklist shows exactly what's left: an AI key, transcription, permissions.</td>
+    <td width="50%" valign="top"><img src="docs/images/hero.png" alt="Fluely's pill and chat floating over a video call"><br><b>Floats over any call.</b> A small pill and chat panel that you can hide from screen sharing.</td>
+  </tr>
+</table>
+
+<sub>All screenshots come from the real app with a made-up call. Regenerate them with <code>npm run shots</code>.</sub>
 
 ## 🧭 Pick a setup
 
@@ -170,6 +191,7 @@ npm run selftest:phase1        # windows, shared state, IPC
 npm run selftest:invisibility  # hidden-from-capture check (needs Screen Recording)
 npm run selftest:audio         # real call-audio path (speakers on, local Whisper running)
 npm run selftest:assist        # auto-answer driven like a real call (best in a quiet room)
+npm run shots                  # regenerate the README images in docs/images (made-up data, no mic)
 ```
 
 Self-tests run a real Electron process with a throwaway profile, so they never touch your settings or sessions.

@@ -29,6 +29,7 @@ On macOS, call audio needs Screen Recording permission for "Electron" (`npm star
 | `npm run build` | compile main/preload to `dist-electron/`, bundle the renderer to `dist/` |
 | `npm run package` | unsigned `release/Fluely-<platform>-<arch>/Fluely.app` |
 | `npm run selftest:<name>` | real Electron self-tests, throwaway profile (see below) |
+| `npm run shots` | regenerate `docs/images/` from the real app with a scripted, made-up call (mic/screen denied, AI stubbed) |
 
 Self-tests: `providers` and `session` run anywhere. `phase1` opens windows. `invisibility` needs Screen Recording. `audio` needs Screen Recording, speakers and local Whisper. `assist` uses the real microphone, so noise in the room can fail some checks; re-run it in a quiet room before blaming the code.
 

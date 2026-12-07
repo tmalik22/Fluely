@@ -336,6 +336,13 @@ export function Chat() {
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
   }, [messages.length]);
+  // Follow an answer as it streams in, unless the user has scrolled up to read.
+  const followRef = useRef(true);
+  const lastTextLen = messages.at(-1)?.text.length ?? 0;
+  useEffect(() => {
+    const el = listRef.current;
+    if (el && followRef.current) el.scrollTo({ top: el.scrollHeight });
+  }, [lastTextLen]);
 
   if (!state) return null;
 
@@ -435,7 +442,14 @@ export function Chat() {
         </div>
       )}
 
-      <div ref={listRef} className="chat-list">
+      <div
+        ref={listRef}
+        className="chat-list"
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          followRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+        }}
+      >
         {expanded &&
           (messages.length === 0 ? (
             <p className="chat-empty">

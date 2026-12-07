@@ -136,6 +136,7 @@ src/main/invisibility.ts  content protection per window, self-excluding screensh
 src/main/insert.ts        Copy / Type it: clipboard + paste into the focused app
 src/main/protocol.ts      https://app.localhost → dist/renderer
 src/main/*-selftest.ts    self-tests (run with --selftest=<name>, throwaway profile)
+src/main/demo-shots.ts    npm run shots: README images from a scripted, made-up call
 src/preload/index.cts     sandboxed bridge
 src/renderer/             React UI: routes/ (Chat, Control, Dashboard, Popups) and lib/ (audio, IPC clients)
 scripts/                  setup, doctor, start-local, package, VAD asset copy

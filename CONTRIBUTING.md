@@ -17,7 +17,7 @@ Read [AGENTS.md](AGENTS.md) for the commands and conventions, and [docs/HOW_IT_W
 
 - Keep each PR to one change, and say how you tested it.
 - Run `npm run typecheck` and the self-test closest to your change (`npm run selftest:session`, `selftest:providers`, …).
-- For UI changes, include a screenshot.
+- For UI changes, include a screenshot. If the change shows up in the README images, run `npm run shots` to regenerate them. It uses made-up data and never touches your mic, screen or settings.
 - Ask in an issue before adding a dependency or a large feature.
 
 ## Never commit secrets or personal data

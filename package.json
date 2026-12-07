@@ -27,6 +27,7 @@
     "start:local": "node scripts/start-local.mjs",
     "whisper": "tools/whisper-server/run.sh",
     "package": "npm run build && node scripts/package.mjs",
+    "shots": "npm run build && electron . --selftest=shots",
     "build:main": "tsc -p tsconfig.main.json && tsc -p tsconfig.preload.json",
     "build:renderer": "node scripts/copy-vad-assets.mjs && vite build",
     "build": "npm run build:main && npm run build:renderer",
