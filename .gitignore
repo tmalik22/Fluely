@@ -1,0 +1,29 @@
+node_modules/
+dist/
+dist-electron/
+release/
+src/renderer/public/vad/
+src/renderer/public/ort/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Never commit secrets. Fluely keeps API keys encrypted in your OS keychain, not in files,
+# but just in case someone adds one by hand:
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+
+# Python (local Whisper server)
+__pycache__/
+.venv/
+*.pyc
+
+# Logs
+*.log
+npm-debug.log*

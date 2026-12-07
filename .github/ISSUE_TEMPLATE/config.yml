@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Setup help
+    url: https://github.com/tmalik22/Fluely/blob/main/SETUP_WITH_AI.md
+    about: Paste the setup prompt into any AI assistant for a step-by-step walkthrough.

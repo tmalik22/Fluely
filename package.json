@@ -1,0 +1,60 @@
+{
+  "name": "fluely",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Open-source desktop meeting copilot: live transcript, answers on the call, notes after. Bring your own AI (Claude, OpenAI, Groq, Ollama…).",
+  "license": "MIT",
+  "keywords": [
+    "meeting-assistant",
+    "copilot",
+    "electron",
+    "whisper",
+    "ollama",
+    "claude",
+    "openai",
+    "transcription",
+    "open-source"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "type": "module",
+  "main": "dist-electron/main/index.js",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "start": "npm run build && electron .",
+    "start:local": "node scripts/start-local.mjs",
+    "whisper": "tools/whisper-server/run.sh",
+    "package": "npm run build && node scripts/package.mjs",
+    "build:main": "tsc -p tsconfig.main.json && tsc -p tsconfig.preload.json",
+    "build:renderer": "node scripts/copy-vad-assets.mjs && vite build",
+    "build": "npm run build:main && npm run build:renderer",
+    "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc -p tsconfig.preload.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
+    "selftest:phase1": "npm run build && electron . --selftest=phase1",
+    "selftest:invisibility": "npm run build && electron . --selftest=invisibility",
+    "selftest:providers": "npm run build:main && electron . --selftest=providers",
+    "selftest:session": "npm run build:main && electron . --selftest=session",
+    "selftest:audio": "npm run build && electron . --selftest=audio",
+    "selftest:assist": "npm run build && electron . --selftest=assist"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.6.0",
+    "@ricky0123/vad-web": "^0.0.31",
+    "@tanstack/react-router": "^1.170.46",
+    "onnxruntime-web": "^1.31.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "electron": "^45.2.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.6"
+  }
+}
